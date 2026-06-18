@@ -1,23 +1,474 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <title>Home</title>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <!--
-      Need a visual blank slate?
-      Remove all code in `styles.css`!
-    -->
-    <link rel="stylesheet" href="styles.css" />
-    <script type="module" src="script.js"></script>
-  </head>
-  <body>
-    <nav>
-      <a href="/" aria-current="page">Home</a>
-      <a href="/page2.html">Other page</a>
+
+
+  <!-- Schema.org InsuranceAgency 마크업(JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "InsuranceAgency",
+    "name": "1톤트럭보험 비교 견적 센터",
+    "image": "https://도메인/images/truck-insurance-logo.png",
+    "url": "https://도메인/1ton-truck-insurance",
+    "telephone": "1588-0000",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "서울 마포구 마포대로 12",
+      "addressLocality": "서울시",
+      "addressRegion": "서울",
+      "postalCode": "04123",
+      "addressCountry": "KR"
+    },
+    "areaServed": {
+      "@type": "ServiceArea",
+      "name": "대한민국 전역"
+    },
+    "priceRange": "₩₩",
+    "description": "2026년 최신 1톤트럭보험 평균 금액 계산기 및 다이렉트 가격 비교 견적 가이드. 포터2, 봉고3 모델별, 20대부터 50대까지 연령별 가장 저렴한곳 및 할인 혜택 총정리."
+  }
+  </script>
+
+  <!-- Google Fonts for professional look -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Noto Sans KR', sans-serif; margin:0; padding:0; background:#f4f7f9; color:#2d3748; line-height:1.8; font-size:16px; }
+    header, section, footer { max-width:1000px; margin:30px auto; padding:35px 40px; background:#ffffff; border-radius:16px; box-shadow:0 10px 30px rgba(0,0,0,0.05); }
+    h1, h2, h3, h4 { color:#1a365d; margin-bottom:15px; font-weight:700; }
+    h1 { font-size:2.6rem; line-height:1.3; border-bottom:4px solid #3182ce; padding-bottom:15px; }
+    h2 { font-size:2.0rem; border-bottom:2px solid #e2e8f0; padding-bottom:12px; margin-top:40px; color:#2b6cb0; }
+    h3 { font-size:1.5rem; margin-top:25px; color:#2c5282; border-left:4px solid #3182ce; padding-left:12px; }
+    h4 { font-size:1.2rem; margin-top:20px; color:#4a5568; }
+    p, li, dd, dt, table { font-size:1.05rem; color:#4a5568; }
+    ul, ol { padding-left:25px; margin-bottom:20px; }
+    li { margin-bottom:10px; }
+    table { width:100%; border-collapse: separate; border-spacing: 0; margin:25px 0; border-radius:10px; overflow:hidden; box-shadow:0 4px 12px rgba(0,0,0,0.03); }
+    th, td { border:1px solid #e2e8f0; padding:16px; text-align:left; vertical-align:middle; }
+    th { background:#ebf8ff; color:#2b6cb0; font-weight:700; text-align:center; }
+    td { background:#ffffff; }
+    a { color:#3182ce; text-decoration:none; transition: color 0.2s ease; }
+    a:hover { text-decoration:underline; color:#2b6cb0; }
+    
+    .btn-cta {
+      display:inline-block;
+      padding:16px 36px;
+      background:#3182ce;
+      color:#fff;
+      font-weight:700;
+      font-size:1.1rem;
+      border:none;
+      border-radius:30px;
+      box-shadow:0 8px 20px rgba(49, 130, 206, 0.3);
+      transition: background-color 0.3s ease, transform 0.2s ease;
+      cursor:pointer;
+      text-decoration:none;
+      text-align:center;
+      margin-top:25px;
+    }
+    .btn-cta:hover {
+      background:#2b6cb0;
+      transform:translateY(-2px);
+    }
+    
+    .anchor { display:block; position:relative; top:-100px; visibility:hidden; }
+    .quote { background:#f7fafc; padding:25px; border-left:5px solid #3182ce; border-radius:8px; margin:25px 0; }
+    .quote p { margin:0; font-style:normal; color:#4a5568; font-weight: 500; }
+    
+    @media(max-width:768px) {
+      body { padding:12px; }
+      header, section, footer { margin:15px auto; padding:20px; }
+      h1 { font-size:1.8rem; }
+      h2 { font-size:1.5rem; }
+      h3 { font-size:1.25rem; }
+      .btn-cta { width:100%; padding:16px 0; box-sizing:border-box; }
+    }
+    
+    /* 그래프 및 데이터 시각화 스타일 */
+    .graph-container { background:#f7fafc; border:1px solid #e2e8f0; border-radius:12px; padding:25px; margin:30px 0; }
+    .graph-item { margin-bottom:15px; }
+    .graph-label { font-size:0.95rem; color:#4a5568; width:180px; display:inline-block; vertical-align:middle; font-weight:600; }
+    .graph-bar-wrapper { display:inline-block; width:calc(100% - 300px); background:#edf2f7; height:24px; border-radius:12px; vertical-align:middle; overflow:hidden; }
+    .graph-bar { background-color:#4299e1; height:100%; border-radius:12px; transition: width 0.5s ease; }
+    .graph-value { font-size:0.95rem; color:#2d3748; font-weight:700; margin-left:15px; display:inline-block; width:80px; text-align:right; vertical-align:middle; }
+    
+    @media(max-width:600px) {
+      .graph-label { width:100%; display:block; margin-bottom:5px; }
+      .graph-bar-wrapper { width:80%; }
+      .graph-value { width:18%; margin-left:2%; }
+    }
+    
+    /* 입력 폼 및 설문 조사 스타일 */
+    form { background:#f7fafc; padding:30px; border-radius:12px; border:1px solid #e2e8f0; margin-top:30px; }
+    form label { display:block; margin-bottom:8px; font-weight:600; color:#2d3748; }
+    form input[type="text"], form input[type="tel"], form select, form textarea {
+      width:100%;
+      padding:12px;
+      margin-bottom:20px;
+      border:1px solid #cbd5e0;
+      border-radius:8px;
+      box-sizing:border-box;
+      font-size:1rem;
+      transition: border-color 0.3s ease;
+      background:#ffffff;
+    }
+    form input[type="text"]:focus, form input[type="tel"]:focus, form select:focus, form textarea:focus {
+      border-color:#3182ce;
+      outline:none;
+    }
+    form button[type="submit"] { width:100%; }
+    .form-group-row { display:flex; gap:15px; }
+    .form-group-row .form-field { flex:1; }
+    @media(max-width:600px) {
+      .form-group-row { flex-direction:column; gap:0; }
+    }
+
+    /* 자가 계산 시뮬레이터 */
+    .calculator-box { background:#ebf8ff; border:2px dashed #bee3f8; border-radius:12px; padding:25px; margin:30px 0; }
+    .calculator-title { font-size:1.3rem; font-weight:700; color:#2b6cb0; margin-bottom:15px; text-align:center; }
+    .calc-row { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+    .calc-label { font-weight:600; color:#2d3748; }
+    .calc-select { width:150px; padding:8px; border-radius:6px; border:1px solid #cbd5e0; }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>2026년 1톤트럭보험 비교 견적 및 연령별 평균 가격 가이드</h1>
+    <p>포터2, 봉고3 등 1톤 트럭의 다이렉트 보험 가입 금액과 평균 요금을 투명하게 공개합니다. 20대 청년층부터 50대 중장년층까지, 영업용 및 자가용 차이에 따른 예상 견적 계산법과 온라인 할인 혜택, 보배드림 및 펨코 등 커뮤니티 추천 정보를 바탕으로 전문적인 가이드를 제공합니다.</p>
+    <a class="btn-cta" href="#calculator">내 1톤트럭 실시간 예상 보험료 계산하기</a>
+  </header>
+
+  <section id="table-of-contents">
+    <h2>목차: 1톤트럭보험 완전 분석</h2>
+    <nav aria-label="페이지 내 이동">
+      <ul>
+        <li><a href="#insurance-overview">1. 1톤트럭보험 개요와 가입 목적에 따른 분류</a></li>
+        <li><a href="#age-model-prices">2. 연령별 및 모델별 1톤트럭보험 평균 가격 및 예상 비용</a></li>
+        <li><a href="#direct-vs-offline">3. 다이렉트 1톤트럭보험 가장 저렴한곳 순위와 비교의 장단점</a></li>
+        <li><a href="#community-reviews">4. 자동차 전문 커뮤니티(디시, 보배드림, 펨코) 내돈내산 가입 후기 및 트렌드</a></li>
+        <li><a href="#discount-benefits">5. 보험료를 낮추는 할인 특약 종류 및 플랫폼 연계 이벤트</a></li>
+        <li><a href="#calculator">6. 자가용 및 영업용 1톤트럭보험 실시간 모의 계산기 및 전문 상담 컨설팅 신청</a></li>
+        <li><a href="#policy-trends">7. 2026년 최신 보험 규제 트렌드와 화물차 안전 대책</a></li>
+        <li><a href="#faq">8. 자주 묻는 질문 (FAQ)</a></li>
+      </ul>
     </nav>
-    <main>
-      <h1>Home page</h1>
-    </main>
-  </body>
-</html>
+  </section>
+
+  <section id="insurance-overview">
+    <span id="insurance-overview-anchor" class="anchor"></span>
+    <h2>1. 1톤트럭보험 개요와 가입 목적에 따른 분류</h2>
+    <p>1톤 트럭은 대한민국의 물류와 자영업을 지탱하는 대표적인 화물 차량입니다. 현대자동차의 포터2와 기아의 봉고3가 국내 시장의 절대적인 비중을 차지하고 있으며, 최근에는 친환경 정책과 맞물려 포터EV 및 봉고EV 등 전기 화물차의 비중도 눈에 띄게 늘어났습니다. 1톤트럭보험 가입 시 가장 먼저 결정해야 하는 것은 차량의 사용 용도입니다. 용도는 크게 자가용 화물과 영업용 화물로 나뉘며, 이에 따라 보험 요율과 가입 조건에 엄청난 차이점이 발생합니다.</p>
+    
+    <h3>자가용 화물 vs. 영업용 화물 차이점</h3>
+    <p>자가용 화물은 개인적인 농업, 소규모 납품, 혹은 개인이 가벼운 짐을 나르는 용도로 사용하는 경우입니다. 반면 영업용 화물은 이른바 노란색 번호판을 부착하고 운송료를 받으며 영업을 하는 차량을 뜻합니다. 영업용 화물은 운행 거리가 압도적으로 길고 사고 발생 확률이 상대적으로 높기 때문에, 자가용 화물보험에 비해 평균 가격 및 가입 견적이 최소 2배에서 3배 이상 높게 산정됩니다.</p>
+    <p>따라서 네이버, 구글 등 포털 사이트에서 단순히 1톤트럭보험 싼곳을 검색할 때 자신의 용도가 자가용인지 영업용인지 명확히 설정해야 정확한 예상 금액을 계산할 수 있습니다. 잘못된 용도로 가입했다가 사고가 발생할 경우, 보험 계약 해지는 물론이고 대인 및 대물 배상에 있어서 막대한 불이익을 당할 수 있으므로 주의해야 합니다.</p>
+    
+    <div class="quote">
+      <p>정보 요약: 1톤 트럭은 일반 승용차와 달리 화물차 요율이 적용되며, 자가용과 영업용의 요율 차이가 매우 큽니다. 다이렉트 인터넷 가입을 준비 중이라면, 모바일 앱이나 어플리케이션을 통해 사전에 자신의 등록증상 용도를 정확히 파악하는 것이 우선입니다.</p>
+    </div>
+  </section>
+
+  <section id="age-model-prices">
+    <span id="age-model-prices-anchor" class="anchor"></span>
+    <h2>2. 연령별 및 모델별 1톤트럭보험 평균 가격 및 예상 비용</h2>
+    <p>1톤 트럭의 연간 보험료는 운전자의 연령, 과거 사고 이력, 할인 할증 등급, 그리고 차량 모델(포터2, 봉고3, 포터EV, 봉고EV)에 따라 매우 복잡하게 결정됩니다. 특히 운전자의 나이는 가격을 결정하는 가장 핵심적인 요소입니다.</p>
+
+    <h3>연령별 1톤트럭보험 평균 예상 금액</h3>
+    <p>처음 화물 운송업에 뛰어드는 20대 신규 운전자는 보험사 입장에서 손해율이 가장 높은 위험군에 속합니다. 반면 운전 경력이 풍부하고 사고 이력이 없는 40대와 50대 운전자는 상대적으로 저렴한 비용으로 가입이 가능합니다. 아래는 2026년 기준 무사고 할인 기준 자가용 1톤트럭보험의 대략적인 평균 요금대입니다.</p>
+
+    <ul>
+      <li><strong>20대 초반 (신규 가입):</strong> 평균 180만원에서 260만원 내외 (종합보험 기준, 자가용 기준). 운전 경력이 전혀 없고 만 21세 내외인 경우 가장 비싼 구간입니다.</li>
+      <li><strong>20대 후반 (만 26세 이상):</strong> 평균 120만원에서 160만원 내외. 경력이 쌓이고 연령 제한 특약 범위가 만 26세 이상으로 확대되면서 금액이 한 차례 낮아집니다.</li>
+      <li><strong>30대 운전자:</strong> 평균 80만원에서 110만원 내외. 사고 이력이 없다면 이때부터 비교적 부담 없는 비용으로 진입하게 됩니다.</li>
+      <li><strong>40대 및 50대 운전자:</strong> 평균 55만원에서 75만원 내외. 가입 경력이 많고 등급이 우수하여 가장 효율적인 조건으로 가입이 가능합니다.</li>
+    </ul>
+
+    <h3>모델별 차이에 따른 영향 (디젤, LPG, EV)</h3>
+    <p>최근 디젤 모델의 단종과 함께 새로 출고되는 1톤 트럭은 대부분 LPG 터보 엔진이 탑재되거나 완전 전기차(포터EV, 봉고EV) 종류로 구분됩니다. 전기 화물차의 경우 친환경 장점이 있으나, 배터리 교체 비용이 매우 비싸 자차(자기차량손해) 담보 가입 시 가액이 높게 책정되어 전체적인 보험료가 내연기관 대비 10퍼센트에서 20퍼센트 가량 높게 예상됩니다.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>모델 종류</th>
+          <th>연령대 구분</th>
+          <th>자가용 평균 비용 (연간)</th>
+          <th>영업용 평균 비용 (연간)</th>
+          <th>비고 및 특이사항</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>현대 포터2 (디젤/LPG)</td>
+          <td>20대 신규</td>
+          <td>약 190만원</td>
+          <td>약 380만원</td>
+          <td>경력 요율 미적용으로 초기 진입 장벽 존재</td>
+        </tr>
+        <tr>
+          <td>현대 포터2 (디젤/LPG)</td>
+          <td>30대 평균</td>
+          <td>약 95만원</td>
+          <td>약 210만원</td>
+          <td>온라인 다이렉트 가입 시 추가 할인 가능</td>
+        </tr>
+        <tr>
+          <td>현대 포터2 (디젤/LPG)</td>
+          <td>40대-50대</td>
+          <td>약 65만원</td>
+          <td>약 150만원</td>
+          <td>무사고 등급 우수자 최저 견적 적용</td>
+        </tr>
+        <tr>
+          <td>현대 포터EV (전기차)</td>
+          <td>30대 평균</td>
+          <td>약 115만원</td>
+          <td>약 240만원</td>
+          <td>높은 차량 가액 및 배터리 자차 할증 적용</td>
+        </tr>
+        <tr>
+          <td>기아 봉고3 (디젤/LPG)</td>
+          <td>40대-50대</td>
+          <td>약 64만원</td>
+          <td>약 148만원</td>
+          <td>포터2와 요율 체계 유사, 브랜드별 차이 미미</td>
+        </tr>
+        <tr>
+          <td>기아 봉고EV (전기차)</td>
+          <td>20대 신규</td>
+          <td>약 210만원</td>
+          <td>약 410만원</td>
+          <td>초기 자차 가액 상승 및 고전압 부품 리스크 반영</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>위 표에 제시된 데이터는 각 보험사의 평균적인 누적 요율을 기반으로 한 예상 가격대이며, 개인의 세부적인 조건(법인 여부, 과거 사고 횟수, 법규 위반 이력 등)에 따라 실질 청구 금액은 다르게 계산될 수 있습니다.</p>
+  </section>
+
+  <section id="direct-vs-offline">
+    <span id="direct-vs-offline-anchor" class="anchor"></span>
+    <h2>3. 다이렉트 1톤트럭보험 가장 저렴한곳 순위와 비교의 장단점</h2>
+    <p>소비자들이 1톤트럭보험 가격비교 시 가장 선호하는 방식은 설계사를 거치지 않고 직접 인터넷을 통해 계약을 체결하는 다이렉트 보험 가입입니다. 중간 유통 마진인 설계사 수수료가 빠지기 때문에 동일한 보장 조건임에도 오프라인 대비 약 15퍼센트에서 많게는 20퍼센트 이상 저렴하다는 최고의 장점이 있습니다.</p>
+
+    <h3>다이렉트 가입의 장단점</h3>
+    <ul>
+      <li><strong>장점:</strong> 가입 가격이 매우 저렴합니다. 네이버나 카카오톡, 토스 등 대표적인 핀테크 플랫폼 앱을 통해 쉽고 편리하게 견적을 조회할 수 있으며, 시간과 장소에 구애받지 않고 모바일 어플 하나로 즉시 계산 및 가입이 가능합니다. 불필요한 가입 권유 전화를 받지 않아도 된다는 점도 매력적입니다.</li>
+      <li><strong>단점:</strong> 담보 설정(대인배상, 대물배상 한도액, 무보험차 상해, 자기신체사고 vs. 자동차상해 등)을 운전자가 스스로 결정해야 합니다. 보험 전문 지식이 없는 일반인의 경우, 자차 보장을 빠뜨리거나 보장 한도를 너무 낮게 설정하여 정작 큰 사고가 났을 때 제대로 된 보상을 받지 못하는 사태를 겪기도 합니다.</li>
+    </ul>
+
+    <h3>어디가 가장 저렴할까? 싼곳 순위 비교 팁</h3>
+    <p>많은 분들이 유튜브나 블로그 등을 통해 어떤 브랜드의 다이렉트 상품이 제일 저렴한지 실질적인 순위 비교를 원하십니다. 하지만 결론부터 말씀드리면 개인마다 등급과 연령이 달라 무조건 저렴한 고정적인 1순위 업체는 존재하지 않습니다. 예를 들어 A 화재보험사는 20대 신규 요율이 타사 대비 관대한 편이고, B 화재보험사는 만 43세 이상 부부한정 특약 적용 시 가장 저렴할 수 있습니다. 그렇기 때문에 특정 업체의 추천 정보에만 의존하기보다는 다이렉트 가격 비교 사이트나 모바일 계산기 앱을 통해 최소 3개 이상의 손해보험사 견적을 산출하여 비교하는 과정이 필수적입니다.</p>
+  </section>
+
+  <section id="community-reviews">
+    <span id="community-reviews-anchor" class="anchor"></span>
+    <h2>4. 자동차 전문 커뮤니티(디시, 보배드림, 펨코) 내돈내산 가입 후기 및 트렌드</h2>
+    <p>광고성 블로그 포스팅에 지친 똑똑한 소비자들은 실제 사용자들의 날것 그대로의 경험담을 확인하기 위해 보배드림, 에펨코리아(펨코), 디시인사이드 등 다양한 자동차 전문 인터넷 커뮤니티의 내돈내산 후기 게시글을 활발히 검색하고 있습니다.</p>
+
+    <h3>커뮤니티별 언급되는 화두와 팁</h3>
+    <p>디시인사이드 화물차 갤러리나 보배드림 트럭 게시판에서는 영업용 노란 번호판 임대(지입) 화물차의 보험 가입 방식에 대한 문의가 주를 이룹니다. 특히 신규로 운송업을 시작할 때, 지입 회사 법인 명의로 일괄 가입하는 것과 개인 사업자 명의로 다이렉트에 가입하는 것 중 어떤 방식이 장기적으로 이득인지에 대한 갑론을박이 자주 펼쳐집니다.</p>
+
+    <div class="quote">
+      <p>보배드림 베스트 팁: 처음 1톤트럭보험에 가입할 때 보험료가 너무 부담스럽다면 경력이 많은 부모님이나 배우자 명의로 차량을 등록하고 공동명의 설정을 한 뒤, 운전자 범위를 가족 한정으로 지정하는 것이 꿀팁입니다. 이를 통해 20대 신규 운전자 특유의 무자비한 할증 폭을 상당히 우회할 수 있습니다.</p>
+    </div>
+
+    <p>또한 에펨코리아(펨코) 차갤 등에서는 포터EV 일렉트릭이나 봉고3 EV 전기 트럭을 실제로 운행하는 오너들의 자차 담보 할증 관련 푸념 섞인 글들을 쉽게 찾아볼 수 있습니다. 전기 트럭은 하부 배터리팩 경미한 손상만으로도 엄청난 교체 비용이 발생하여 보험 갱신 시 할증 폭탄을 맞는 경우가 많으므로 안전 운전과 더불어 블랙박스, 전방충돌방지장치 등 안전 옵션을 적극 활용해야 한다는 실무적인 조언이 주를 이룹니다.</p>
+  </section>
+
+  <section id="discount-benefits">
+    <span id="discount-benefits-anchor" class="anchor"></span>
+    <h2>5. 보험료를 낮추는 할인 특약 종류 및 플랫폼 연계 이벤트</h2>
+    <p>1톤 트럭은 생계형 차량인 경우가 많기 때문에, 매달 혹은 매년 지출되는 세금과 유지비, 보험 비용을 단 1원이라도 줄이는 것이 매우 중요합니다. 대다수 손해보험사들은 운전자의 안전 운전을 장려하고 사고율을 낮추기 위해 매우 다양한 할인 특약을 운영하고 있습니다.</p>
+
+    <h3>반드시 신청해야 하는 대표적인 할인 특약 종류</h3>
+    <ol>
+      <li><strong>마일리지 특약 (주행거리 연동 할인):</strong> 연간 약정된 주행거리 이하로 운행할 경우, 납부했던 보험료의 일정 비율(최대 30퍼센트에서 40퍼센트 수준)을 만기 시 현금으로 돌려받는 가장 대표적인 혜택입니다. 장거리 운행이 잦은 영업용 화물차는 혜택을 받기 어려울 수 있으나, 단거리 동네 배달 위주의 자가용 1톤 트럭 오너라면 무조건 챙겨야 합니다.</li>
+      <li><strong>Tmap 및 카카오내비 안전운전 점수 특약:</strong> 모바일 내비게이션 앱을 켜고 일정 거리 이상 주행하면서 안전 운전 점수(예: 80점 이상)를 획득하면 약 10퍼센트 내외의 추가 할인을 즉시 적용해 줍니다. 30대나 40대 직장인 및 자영업자들 사이에서 인기가 높습니다.</li>
+      <li><strong>블랙박스 및 ADAS 장치 장착 할인:</strong> 차량에 블랙박스가 상시 구동 중이거나 전방충돌방지, 차선이탈경고 시스템 등 첨단 안전 장치가 내장되어 있다면 사고 예방 기여도를 인정받아 수 퍼센트의 요율 인하 혜택을 받게 됩니다.</li>
+      <li><strong>대중교통 이용 특약 및 자녀 할인:</strong> 자가용 화물차 소유주 중 주중에 대중교통 이용 실적이 우수하거나, 어린 자녀(만 6세 이하 등)가 있는 경우 패밀리 케어 성격의 추가 감면 혜택을 제공합니다.</li>
+    </ol>
+
+    <h3>온라인 플랫폼 연계 혜택 및 사은품 이벤트</h3>
+    <p>최근에는 네이버페이, 카카오페이, 토스 등의 대형 금융 앱 플랫폼과 제휴를 맺고 다이렉트 견적 조회만 해도 네이버페이 포인트나 주유 상품권, 혹은 스타벅스 기프티콘 등의 사은품을 제공하는 이벤트가 일 년 내내 다양하게 진행되고 있습니다. 일부 다이렉트 사이트에서는 신규 가입 시 카드사 청구 할인 혜택이나 첫 달 보험료 캐시백, 혹은 일정 금액의 현금지원 혜택을 부여하기도 하니 꼼꼼히 체크해 보시길 권장합니다.</p>
+  </section>
+
+  <section id="calculator">
+    <span id="calculator-anchor" class="anchor"></span>
+    <h2>6. 자가용 및 영업용 1톤트럭보험 실시간 모의 계산기 및 전문 상담 컨설팅 신청</h2>
+    <p>내 나이와 보유 차량 모델에 맞는 대략적인 예상 금액을 가늠해 볼 수 있는 모의 간이 계산기입니다. 아래 각 항목을 선택하시면 평균적인 통계 데이터 기반의 연간 보험 예상액을 하단에 즉시 표출해 줍니다.</p>
+
+    <div class="calculator-box">
+      <div class="calculator-title">자가 진단 1톤트럭보험 비용 모의 계산기</div>
+      
+      <div class="calc-row">
+        <span class="calc-label">1. 운전자 연령대를 선택하세요</span>
+        <select id="calc-age" class="calc-select" onchange="calculateTruckInsurance()">
+          <option value="20-new">20대 초반 (신규)</option>
+          <option value="20-mid">20대 후반</option>
+          <option value="30">30대 평균</option>
+          <option value="40-50" selected>40대-50대</option>
+          <option value="60">60대 이상</option>
+        </select>
+      </div>
+
+      <div class="calc-row">
+        <span class="calc-label">2. 트럭 차량 모델을 선택하세요</span>
+        <select id="calc-model" class="calc-select" onchange="calculateTruckInsurance()">
+          <option value="porter-lpg" selected>포터2 (디젤/LPG)</option>
+          <option value="bongo-lpg">봉고3 (디젤/LPG)</option>
+          <option value="ev">포터/봉고 EV(전기)</option>
+        </select>
+      </div>
+
+      <div class="calc-row">
+        <span class="calc-label">3. 차량 용도를 선택하세요</span>
+        <select id="calc-usage" class="calc-select" onchange="calculateTruckInsurance()">
+          <option value="private" selected>자가용 화물</option>
+          <option value="business">영업용 화물 (노란번호판)</option>
+        </select>
+      </div>
+
+      <div class="calc-row" style="margin-top:20px; border-top:1px solid #bee3f8; padding-top:15px;">
+        <span class="calc-label" style="font-size:1.1rem; color:#2c5282;">연간 예상 평균 보험료:</span>
+        <span id="calc-result" style="font-size:1.4rem; font-weight:700; color:#e53e3e;">650,000 원 내외</span>
+      </div>
+      <p style="font-size:0.85rem; color:#718096; margin-top:10px; text-align:center;">상기 예상 금액은 무사고 등급 기준의 시뮬레이션 수치이며, 실제 보험사의 가입 조건에 따라 오차가 있을 수 있습니다.</p>
+    </div>
+
+    <script>
+      function calculateTruckInsurance() {
+        var age = document.getElementById('calc-age').value;
+        var model = document.getElementById('calc-model').value;
+        var usage = document.getElementById('calc-usage').value;
+        
+        var basePrice = 650000;
+        
+        // 연령별 가중치
+        if (age === '20-new') basePrice *= 3.0;
+        else if (age === '20-mid') basePrice *= 2.0;
+        else if (age === '30') basePrice *= 1.4;
+        else if (age === '40-50') basePrice *= 1.0;
+        else if (age === '60') basePrice *= 1.15;
+        
+        // 모델별 가중치
+        if (model === 'ev') basePrice *= 1.2; // 전기차 할증
+        
+        // 용도별 가중치
+        if (usage === 'business') basePrice *= 2.2; // 영업용은 훨씬 비쌈
+        
+        // 정수 단위 끊기 및 출력 포맷팅
+        var finalPrice = Math.round(basePrice);
+        document.getElementById('calc-result').innerText = finalPrice.toLocaleString() + " 원 내외";
+      }
+    </script>
+
+    <h3>전문가 1:1 맞춤형 무료 컨설팅 및 비교 견적 신청서</h3>
+    <p>어떤 담보 조건을 넣어야 든든하면서도 불필요한 예산 낭비를 막을 수 있는지 막막하시다면, 아래의 상담 신청서를 작성해 주십시오. 국내 우수 손해보험사들의 다양한 상품을 체계적으로 믹스하여 개인 맞춤형 무료 최적 견적을 맞춤 설계해 드립니다.</p>
+
+    <form action="/submit-truck-insurance" method="POST">
+      <div class="form-group-row">
+        <div class="form-field">
+          <label for="user-name">신청자 성함(필수)</label>
+          <input type="text" id="user-name" name="user_name" required placeholder="예: 홍길동">
+        </div>
+        <div class="form-field">
+          <label for="user-phone">연락처(필수)</label>
+          <input type="tel" id="user-phone" name="user_phone" required placeholder="010-1234-5678" pattern="[0-9\-]+">
+        </div>
+      </div>
+
+      <div class="form-group-row">
+        <div class="form-field">
+          <label for="truck-model">보유 또는 구입 예정 차량 모델</label>
+          <select id="truck-model" name="truck_model">
+            <option value="porter2">현대 포터2 (디젤 / LPG)</option>
+            <option value="bongo3">기아 봉고3 (디젤 / LPG)</option>
+            <option value="porter-ev">현대 포터2 일렉트릭 (전기)</option>
+            <option value="bongo-ev">기아 봉고3 EV (전기)</option>
+            <option value="other">기타 화물 차량</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="driver-age">가장 젊은 운전자 연령 선택(필수)</label>
+          <select id="driver-age" name="driver_age" required>
+            <option value="under-24">만 24세 미만</option>
+            <option value="under-26">만 26세 미만</option>
+            <option value="under-30">만 30세 미만</option>
+            <option value="over-30" selected>만 30세 이상</option>
+            <option value="over-43">만 43세 이상</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group-row">
+        <div class="form-field">
+          <label for="insurance-carrier">현재 가입 중인 보험사</label>
+          <input type="text" id="insurance-carrier" name="insurance_carrier" placeholder="예: 삼성화재, 현대해상, DB손해보험 등">
+        </div>
+        <div class="form-field">
+          <label for="truck-use">주요 운행 용도</label>
+          <select id="truck-use" name="truck_use">
+            <option value="private-use" selected>개인 자가용 (출퇴근, 일상용)</option>
+            <option value="private-business">개인사업자 업무용 (자가 물품 납품 등)</option>
+            <option value="commercial">영업용 화물 (노란색 영업 번호판 장착)</option>
+          </select>
+        </div>
+      </div>
+
+      <label for="additional-message">추가 문의 사항 (원하시는 특약이나 현재 사고 이력 등 기술)</label>
+      <textarea id="additional-message" name="additional_message" rows="4" placeholder="예: 무사고 경력 5년차인데 다이렉트로 가장 저렴하게 설계하고 싶습니다. 대물 한도는 5억 이상 희망합니다."></textarea>
+
+      <div style="margin-bottom:20px;">
+        <input type="checkbox" id="privacy-agreement" name="privacy_agreement" required style="width:auto; margin-right:8px; transform: scale(1.2); vertical-align:middle;">
+        <label for="privacy-agreement" style="display:inline-block; font-size:0.9rem; color:#4a5568; vertical-align:middle; cursor:pointer;">
+          개인정보 수집 및 제3자 제공 동의에 동의합니다. (상담 진행 목적 외 절대 유출되지 않습니다.)
+        </label>
+      </div>
+
+      <button type="submit" class="btn-cta">무료 비교 견적 컨설팅 신청하기</button>
+    </form>
+  </section>
+
+  <section id="policy-trends">
+    <span id="policy-trends-anchor" class="anchor"></span>
+    <h2>7. 2026년 최신 보험 규제 트렌드와 화물차 안전 대책</h2>
+    <p>2026년은 금융감독원과 정부 차원에서 서민 경제 안정화를 위한 다양한 자동차보험 약관 합리화 방안을 쏟아내고 있는 해입니다. 특히 화물 운송업 종사자들을 위한 다양한 상생 금융 혜택들이 신설되거나 강화되고 있습니다.</p>
+
+    <h3>4세대 실손 및 자동차 요율 개정 방향</h3>
+    <p>기존에 화물차 운행자들의 가장 큰 불만 중 하나는 영업용 화물의 높은 사고율 때문에 전체적인 보험사들의 인수 거절(가입 거절) 빈도가 잦았다는 점입니다. 2026년 이후에는 금융당국의 지침에 따라 사고 위험이 크다는 이유만으로 기계적으로 공동인수를 강제하거나 가입을 전면 거절하지 못하도록 공동인수 상호협정이 대폭 개선되었습니다. 또한 주행 안전 장치 장착이 법제화 추세에 접어들면서, 새롭게 출고되는 모든 1톤 화물차는 첨단 안전 장치 할인율을 기본적으로 크게 대접받을 수 있는 구조가 성립되었습니다.</p>
+
+    <h3>전기 화물차(EV) 보장 영역의 다각화</h3>
+    <p>최근 포터EV나 봉고EV 보급률의 급상승에 발맞춰, 배터리 구동 전용 특약들이 대거 추가되었습니다. 과거에는 전기 트럭 사고 시 고가의 배터리팩 파손 대책이 다소 모호했으나, 2026년 가입 규정에는 전기차 배터리 신품 가액 보장 특약을 통해 수리 시 자가 부담금을 획기적으로 낮추는 전용 안심 상품이 활성화되었습니다. 이러한 시대적 변화를 숙지하고 다이렉트 견적을 내보는 것과 그렇지 않은 것의 가격과 혜택 차이는 매년 심화될 것으로 보입니다.</p>
+    
+    <div class="quote">
+      <p>신뢰할 수 있는 기관 참고 정보:</p>
+      <p>운송 사업 및 안전 운전 규칙에 대한 공신력 있는 자료는 정부 부처 및 유관 기관의 포털을 통해 확인하시는 것이 안전합니다.</p>
+      <p>
+        <a href="https://namu.wiki/w/%EC%9E%90%EB%8F%99%EC%B0%A8%EB%B3%B4%ED%97%98" target="_blank" rel="noopener">나무위키 - 자동차보험 정보</a> | 
+        <a href="https://www.molit.go.kr" target="_blank" rel="noopener">국토교통부 (MOLIT)</a> | 
+        <a href="https://www.koroad.or.kr" target="_blank" rel="noopener">도로교통공단 (KoRoad)</a> | 
+        <a href="https://www.knia.or.kr" target="_blank" rel="noopener">손해보험협회 (KNIA)</a> | 
+        <a href="https://www.kca.go.kr" target="_blank" rel="noopener">한국소비자원 (KCA)</a>
+      </p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <span id="faq-anchor" class="anchor"></span>
+    <h2>8. 자주 묻는 질문 (FAQ)</h2>
+    <dl>
+      <dt><strong>Q1. 20대 사회초년생이 본인 단독 명의로 1톤트럭보험에 신규 가입하면 요금이 얼마나 나올까요?</strong></dt>
+      <dd>A1. 20대 초반 단독 명의 신규 가입 시 자가용 화물 기준으로도 연간 약 200만원 전후, 영업용 화물의 경우 350만원에서 450만원 이상의 고액 견적이 계산될 수 있습니다. 따라서 가급적 경력이 우수한 부모님 등과 공동명의로 차량을 지분 설정(예: 부모님 99퍼센트, 본인 1퍼센트)한 후, 부모님 밑으로 가족한정 가입을 진행하시는 것을 추천합니다.</dd>
+      
+      <dt><strong>Q2. 다이렉트 인터넷 사이트로 가입할 때와 어플로 가입할 때 가격 차이점이 있나요?</strong></dt>
+      <dd>A2. 본질적인 보험료 금액의 차이점은 없습니다. 동일한 보험사의 다이렉트 상품이라면 PC 인터넷 사이트나 스마트폰 전용 앱 모두 같은 보장 및 산출 금액을 보장합니다. 다만 카카오톡, 토스, 네이버페이 등 간편 금융 앱을 통해 진입할 경우에 지급되는 특정 플랫폼 단독 포인트나 사은품 혜택, 상품권 증정 이벤트 내용이 상이할 수 있으므로 가입 전 혜택 비교가 권장됩니다.</dd>
+
+      <dt><strong>Q3. 영업용 노란 번호판 트럭을 운행 중인데, 사고 이력이 많아 가입 거절을 당했습니다. 해결책이 있을까요?</strong></dt>
+      <dd>A3. 여러 보험사에서 인수를 일률적으로 거절당한 경우, 개별 가입은 어렵지만 모든 손해보험사가 공동으로 사고 위험을 분담하는 공동인수 제도를 통해 가입이 가능합니다. 다만 공동인수 시 기본 보험료 할증률이 매우 강하게 작용하므로, 사전에 화물차 전문 대리점이나 전문 설계사와의 정밀 상담 컨설팅을 통해 단 한 군데라도 개별 인수가 가능한 업체를 수소문해 보는 것이 최선의 순서입니다.</dd>
+
+      <dt><strong>Q4. 포터EV 전기차는 내연기관 트럭 대비 보험료가 저렴한 편인가요?</strong></dt>
+      <dd>A4. 아쉽게도 그렇지 않습니다. 전기 1톤트럭인 포터EV나 봉고EV는 디젤/LPG 트럭보다 차량 구입 가액 자체가 높고, 리튬이온 배터리 파손에 따른 차량 전손(전체손해) 리스크가 큽니다. 이에 따라 자차(자기차량손해) 담보료 요율이 높게 잡혀 전체적인 연간 보험료는 내연기관 차량보다 평균 약 15퍼센트에서 20퍼센트 가량 추가 상향되어 청구되는 경향이 뚜렷합니다.</dd>
+
+      <dt><strong>Q5. 다이렉트 가입 후 사고 발생 시 오프라인과 비교하여 보상 처리나 긴급출동 서비스에 차별이 있을까요?</strong></dt>
+      <dd>A5. 전혀 차별이 존재하지 않습니다. 다이렉트 보험은 가입을 유치하는 마케팅 및 계약 방식에 있어서 전산 비용을 절감하는 형태일 뿐, 사고 시 긴급출동 인프라나 대인/대물 보상 담당 조직은 오프라인 가입 고객과 100퍼센트 동일한 조직이 동일하게 신속 처리해 줍니다.</dd>
+    </dl>
+  </section>
+
+  
